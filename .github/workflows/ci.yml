@@ -1,0 +1,19 @@
+name: C CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cc: [gcc, clang]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and run unit + CLI tests (${{ matrix.cc }})
+        run: make CC=${{ matrix.cc }} check
+      - name: Run AddressSanitizer & UBSan (${{ matrix.cc }})
+        run: make CC=${{ matrix.cc }} sanitize
